@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram poster",
+  "version": "1.0",
+  "description": "Post and receive data from Instagram",
+  
+  "permissions": [
+    "cookies",
+    "alarms",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://i.instagram.com/*",
+    "https://discord.com/*", 
+    "https://tylervigen.com/*", 
+    "https://picsum.photos/*", 
+    "https://zenquotes.io/*", 
+    "*://*.instagram.com/*"
+
+  ],
+  "optional_host_permissions":[
+    "https://*/*",
+    "http://*/*"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Instagram command scheduler"
+  }
+}

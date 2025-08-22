@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Instagram Poster Settings</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+        width: 50%;
+      height: 30px;
+      background-color: aquamarine;
+      text-align: left;
+    }
+    input[type="number"] {
+      width: 50%;
+      padding: 5px;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 50%;
+      padding: 10px;
+      font-weight: bold;
+      background: #5865F2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4752C4;
+    }
+    #status {
+      margin-top: 10px;
+      color: green;
+    }
+  </style>
+</head>
+<!--options page to set -->
+<body>
+  <h1>Instagram Posting Scheduler</h1>
+  <p>1 hour - 60 minutes</p>
+  <p>6 hours - 360 minutes</p>
+  <p>12 hours - 720 minutes</p>
+  <p>1 day - 1440 minutes</p>
+  <p>1 week - 10080 minutes</p>
+  <p>Add your webhook urls, function intervalsand click on/off and make sure to press save at the bottom.</p>
+<div>
+
+<h2>Get Story Data</h2>
+<p>Next execution: </p>
+
+<p id="storywebhooknext"></p>
+<!--place to put webhook url to tell the application where to send the results-->
+  <label for="webhooks">Webhook URL:</label><br>
+  <input type="url" id="storywebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+
+  <label for="interval">Ping Interval (in minutes):</label><br>
+  <input id="storyinterval" type="number"  min="2" placeholder="e.g. 10"><br>
+  <label for=""> On/off</label><br>
+
+  <input type="checkbox" id="storyon" name="vehicle1" value="on">
+    <button id="runstorydata">Run function now</button>
+
+</div>
+<div>
+<h2>Get Story Images/Videos (do not run if you want your Discord channel to be clean. Most likely, due to the amount of accounts people follow, there will be a lot of images sent to discord, resulting in more than 10 messages at once. You will get pinged a lot.) </h2>
+<p>Next execution: </p>
+
+<p id="storyimagewebhooknext"></p>
+
+  <label for="webhooks">Image Webhook URL:</label><br>
+  <input type="url" id="storyimagewebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+
+  <label for="webhooks">Video Webhook URL:</label><br>
+  <input type="url" id="storyvideowebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+
+  <label for="interval">Ping Interval (in minutes):</label><br>
+  <input id="storyimageinterval" type="number"  min="2" placeholder="e.g. 10"><br>
+  <label for=""> On/off</label><br>
+
+  <input type="checkbox" id="storyimgon" name="vehicle1" value="on">
+  <button id="runstoryimg">Run function now</button>
+
+</div>
+<div>
+<h2>Get Notes Data</h2>
+<p>Next execution: </p>
+
+<p id="notewebhooknext"></p>
+
+  <label for="webhooks">Webhook URL:</label><br>
+  <input type="url" id="notewebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+
+  <label for="interval">Ping Interval (in minutes):</label><br>
+  <input type="number" id="noteinterval" min="2" placeholder="e.g. 10"><br>
+  <label for=""> On/off</label><br>
+
+  <input type="checkbox" id="noteon" name="vehicle1" value="on">
+    <button id="runnote">Run function now</button>
+
+
+</div>
+<div>
+<h2>Post Story (takes random image from random image API)</h2>
+<p>Next execution: </p>
+<p id="pstorywebhooknext"></p>
+
+  <label for="webhooks">Webhook URL:</label><br>
+  <input type="url" id="poststorywebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+
+  <label for="interval">Ping Interval (in minutes):</label><br>
+  <input type="number" id="poststoryinterval" min="2" placeholder="e.g. 10"><br>
+  <label for=""> On/off</label><br>
+
+  <input type="checkbox" id="pstoryon" name="vehicle1" value="on">
+    <button id="runpstory">Run function now</button>
+
+</div>
+<div>
+<h2>Post Note (takes random inspirational quote from API)</h2>
+<p>Next execution: </p>
+
+<p id="pnotewebhooknext"></p>
+
+  <label for="webhooks">Webhook URL:</label><br>
+
+  <input type="url" id="postnotewebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+
+  <label for="interval">Ping Interval (in minutes):</label><br>
+  <input type="number" id="postnoteinterval" min="2" placeholder="e.g. 10"><br>
+  <label for=""> On/off</label><br>
+
+  <input type="checkbox" id="pnoteon" name="vehicle1" value="on">
+  <button id="runpnote">Run function now</button>
+
+</div>
+<h2>Post post (do not recommend running as there will be boring posts that will be annoying to get rid of)</h2>
+<p>Next execution: </p>
+
+<p id="ppwebhooknext"></p>
+
+  <label for="webhooks">Webhook URL:</label><br>
+  <input type="url" id="postpostwebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+
+  <label for="interval">Ping Interval (in minutes):</label><br>
+  <input type="number" id="postpostinterval" min="2" placeholder="e.g. 10"><br>
+  <label for=""> On/off</label><br>
+
+  <input type="checkbox" id="ppon" name="vehicle1" value="on">
+  <!--run function one off time-->
+    <button id="runpp">Run function now</button>
+
+
+</div>
+<h2>Error log</h2>
+<!--if there is error eg. logged out of instagram, tell the user here -->
+  <label for="webhooks">Webhook URL:</label><br>
+  <input type="url" id="errorwebhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+</div>
+
+  <button id="saveBtn">Save Settings</button>
+
+  <div id="status"></div>
+<script src="options.js"></script>
+  
+</body>
+</html>
